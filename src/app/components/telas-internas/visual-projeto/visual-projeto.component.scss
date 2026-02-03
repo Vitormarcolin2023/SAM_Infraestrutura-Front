@@ -1,0 +1,152 @@
+@use '../../../../styles/variaveis' as *;
+
+   //LAYOUT PRINCIPAL
+
+main.conteudo-central {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  margin-top: 1px;
+  min-height: 100vh;
+}
+
+/* Card principal onde tudo fica */
+.content-card {
+  background: rgba(255, 255, 255, 0.97);
+  width: 90%;
+  max-width: 1200px;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* 
+   BARRA DE FILTROS
+*/
+
+.filters-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 22px;
+  background: #f8f9fa;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+/* Caixa de busca */
+.search-wrapper {
+  flex: 1;
+}
+
+.search-input-group {
+  width: 100%;
+}
+
+.search-input {
+  border: 1px solid $btn-acao;
+  border-radius: 25px 0 0 25px;
+  padding-left: 15px;
+  font-size: 15px;
+
+  &:focus {
+    border-color: $btn-acao;
+    box-shadow: 0 0 0 0.2rem rgba(28, 232, 151, 0.25);
+  }
+}
+
+.search-icon {
+  border-radius: 0 25px 25px 0;
+  background: none;
+  border: 1px solid $btn-acao;
+  border-left: none;
+  color: $titulos-verde;
+}
+
+/* Select do período */
+.period-wrapper {
+  width: 220px;
+}
+
+.filter-select {
+  border-radius: 25px;
+  border: 1px solid $btn-acao;
+
+  &:focus {
+    border-color: $btn-acao;
+    box-shadow: 0 0 0 0.2rem rgba(28, 232, 151, 0.25);
+  }
+}
+
+/* Botão adicionar */
+.add-btn-wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.add-btn {
+  border-radius: 25px;
+  padding: 8px 22px;
+  font-weight: 500;
+  background-color: $btn-acao !important;
+  border-color: $btn-acao !important;
+
+  i {
+    margin-right: 6px;
+  }
+}
+
+/* 
+   LISTA DE PROJETOS
+ */
+
+.card-pequeno {
+  width: 100%;
+  border-radius: 10px;
+  transition: all 0.25s ease-in-out;
+  cursor: pointer;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.18);
+  }
+
+  .card-img-top {
+    height: 150px;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 0.9rem;
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: $titulos-verde;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-text {
+      font-size: 0.85rem;
+      color: #555;
+    }
+  }
+}
+
+/* 
+   EMPTY STATE (sem projetos)
+ */
+
+.empty-state {
+  opacity: 0.7;
+  
+  .empty-img {
+    width: 150px;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+}

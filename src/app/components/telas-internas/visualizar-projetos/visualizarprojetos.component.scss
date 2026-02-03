@@ -1,0 +1,73 @@
+@use "../../../../styles/variaveis.scss" as *;
+
+/* CARD PRINCIPAL */
+.projetos-card {
+  width: 100%;
+  max-width: 750px;          /* padronizado com o card anterior */
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 5rem auto 0 auto;  /* centralizado e afastado do topo */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  border: 1px solid $linha;
+  box-sizing: border-box;
+}
+
+/* TÍTULO */
+.titulo {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  color: #00995E;
+}
+
+.linha {
+  width: 100%;
+  height: 5px;
+  border-bottom: 1.5px solid #ccc;
+  margin: 1rem 0;
+}
+
+/* MENSAGEM CENTRALIZADA */
+.msg-projeto {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 1.3rem;
+}
+
+/* TABELA */
+.table,
+th,
+tr,
+td {
+  background-color: #d5d5d5;
+}
+
+.table {
+  margin-top: 1.2rem;
+}
+
+/* BOTÕES */
+.btn {
+  display: flex;
+  align-items: center;
+  background-color: $btn-acao;
+  border-radius: 8px;
+  height: 2rem;
+  font-size: 0.72rem;
+  padding: 0 0.8rem;
+  text-align: center;
+}
+
+.btn:hover {
+  background-color: $btn-hover;
+  color: white;
+}
+
+.background {
+  background-color: #dedede !important; 
+  min-height: 100vh;  /* garante que preenche toda a altura */
+  width: 100%;
+}
+

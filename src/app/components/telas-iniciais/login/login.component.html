@@ -1,0 +1,71 @@
+<app-navbar></app-navbar>
+
+<div class="row min-vh-100 align-items-center background">
+  <div class="col-lg-4"></div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-lg p-4">
+      <div class="card-body">
+        <!-- Título do login -->
+        <h3 class="text-center mb-4">Login - SAM</h3>
+
+        <!-- Formulário -->
+        <form class="form" (ngSubmit)="logar()">
+          <!-- Mensagem de erro -->
+          <div class="mb-4 erro" id="erro"></div>
+
+          <!-- Tipo de usuário -->
+          <!--Pagado o selec-->
+
+          <!-- Email input -->
+          <mdb-form-control class="mb-4">
+            <input
+              mdbInput
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              [(ngModel)]="login.email"
+              required
+            />
+            <label mdbLabel class="form-label" for="email">Email</label>
+          </mdb-form-control>
+
+          <mdb-form-control class="mb-4">
+            <input
+              mdbInput
+              type="password"
+              id="senha"
+              name="senha"
+              class="form-control"
+              [(ngModel)]="login.senha"
+              required
+            />
+            <label mdbLabel class="form-label" for="senha">Senha</label>
+          </mdb-form-control>
+
+          <!-- Botão de login -->
+          <button
+            mdbRipple
+            type="submit"
+            class="btn-logar w-100"
+            [disabled]="isLoading"
+            (click)="logar()"
+          >
+            <span *ngIf="!isLoading"><b>Acessar</b></span>
+            <span *ngIf="isLoading">
+              <span
+                class="spinner-border spinner-border-sm"
+                role="status"
+                aria-hidden="true"
+              ></span>
+              Carregando...
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4"></div>
+</div>

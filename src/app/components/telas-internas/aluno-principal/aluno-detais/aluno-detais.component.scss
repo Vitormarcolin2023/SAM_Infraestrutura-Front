@@ -1,0 +1,138 @@
+/*  CONTAINER CENTRAL  */
+.cadastro-container {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    width: 100%;
+    background: #dedede;
+    min-height: 100vh; 
+}
+
+/* CAIXA BRANCA */
+.form-box {
+    padding: 20px;
+    max-width: 700px;
+    width: 75%;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* TÍTULO PRINCIPAL */
+h2 {
+    text-align: center;
+    color: #00995E;
+    margin-bottom: 10px;
+}
+
+/* DIVISÃO ENTRE SEÇÕES */
+.form-step {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 25px;
+}
+.form-step:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* INPUTS E SELECTS */
+input,
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* CAMPOS SOMENTE LEITURA */
+.readonly-field {
+    background-color: #f1f1f1;
+    color: #555;
+    cursor: not-allowed;
+}
+
+/* TEXTAREA */
+textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    resize: none;
+}
+
+/* LABELS */
+label {
+    color: #00995E;
+    font-weight: 500;
+}
+
+/* LINHA VERDE */
+.linha {
+    width: 100%;
+    border-bottom: solid 2px;
+    margin-bottom: 15px;
+    border-color: #00995E;
+}
+
+/* MENSAGENS DE ERRO */
+.error-message,
+.error {
+    color: red;
+    font-size: 12px;
+    margin-top: -6px;
+    margin-bottom: 6px;
+}
+
+/* BOTÕES — PADRÃO GERAL */
+.buttons-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.buttons-row button {
+    padding: 6px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    width: auto;
+}
+
+/* BOTÃO PRINCIPAL */
+.buttons-row button:not(.btn-back) {
+    background-color: #00E88F;
+    color: #006e44;
+}
+.buttons-row button:not(.btn-back):hover {
+    background-color: #00995E;
+    color: #fff;
+}
+
+/* BOTÃO VOLTAR */
+.buttons-row .btn-back {
+    background-color: #ccc;
+    color: #333;
+}
+.buttons-row .btn-back:hover {
+    background-color: #999;
+    color: #fff;
+}
+
+/* TÍTULO DE SEÇÕES */
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #00995E;
+    margin-bottom: 10px;
+}
+
+/* ÁREA DE SCROLL INTERNA DO FORM (SEM AFETAR O FUNDO) */
+.form-scroll-content {
+    max-height: auto;
+    overflow: visible;
+}

@@ -1,0 +1,227 @@
+
+/* ------------------- VARIÁVEIS ------------------- */
+:root {
+  --sidebar-width: 70px; /* largura fechada */
+  --sidebar-expanded-width: 240px; /* largura expandida */
+  --transition-speed: 0.3s;
+  --primary-color: #00E88F; /* verde uniamérica */
+  --text-muted: #6c757d;
+}
+
+/* ------------------- LAYOUT PRINCIPAL ------------------- */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #dedede;
+  overflow-x: hidden;
+}
+
+.container-fluid.background {
+  margin-left: var(--sidebar-width);
+  padding: 2rem;
+  margin-top: 50px; 
+  transition: margin-left var(--transition-speed) ease;
+}
+
+.sidebar:hover ~ .container-fluid.background {
+  margin-left: var(--sidebar-expanded-width);
+}
+
+/* ------------------- SIDEBAR ------------------- */
+.sidebar {
+  position: fixed;
+  top: 56px; /* altura aproximada da navbar */
+  left: 0;
+  width: var(--sidebar-width);
+  height: calc(100% - 56px);
+  background: #212529;
+  color: #fff;
+  transition: width var(--transition-speed) ease;
+  overflow-x: hidden;
+  z-index: 1000;
+}
+
+.sidebar:hover {
+  width: var(--sidebar-expanded-width);
+}
+
+/* ------------------- CARD DO PERFIL ------------------- */
+.perfil-card {
+  border-radius: 1rem;
+  background: #fff;
+}
+
+/* Foto do mentor */
+.photo-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9ecef;
+}
+
+
+.perfil-foto {
+    /* Garante que a imagem ocupe 100% do photo-placeholder (100px x 100px) */
+    width: 100%; 
+    height: 100%;
+    object-fit: cover; 
+    
+    /* Remove a borda padrão se houver */
+    display: block; 
+}
+
+.upload-icon {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: #fff;
+  border-radius: 50%;
+  padding: 6px;
+  font-size: 0.9rem;
+
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.upload-icon:hover {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+/* ------------------- INFOS do Mentor ------------------- */
+.linha {
+  border-bottom: 1px solid #dee2e6;
+  margin: 1.5rem 0;
+}
+
+.edit-icon {
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+.edit-icon:hover {
+  color: var(--primary-color);
+}
+
+// O container de cada item do acordeão, responsável pela borda
+.collapse-container {
+    // Estilo de borda e separação entre os itens
+    border: 1px solid #dee2e6; // Cor de borda sutil (padrão Bootstrap)
+    margin-bottom: 0 !important; // Remove margem para as bordas se tocarem
+    
+    // Remove a borda superior para o visual de "accordion" contínuo
+    &:not(:first-child) {
+        border-top: none;
+    }
+    
+    // Arredonda as bordas apenas do primeiro item
+    &:first-of-type {
+        border-top-left-radius: 0.25rem;
+        border-top-right-radius: 0.25rem;
+    }
+    // Arredonda as bordas apenas do último item
+    &:last-of-type {
+        border-bottom-left-radius: 0.25rem;
+        border-bottom-right-radius: 0.25rem;
+    }
+}
+
+// Estilo do Cabeçalho Clicável (a tag <label>)
+.collapse-header {
+    display: flex;
+    justify-content: space-between; // Alinha o texto à esquerda e o ícone à direita
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    
+    // Padding para replicar o item do Accordion (espaço interno)
+    padding: 1rem 1.25rem; 
+    
+    background-color: #f8f9fa; // Cor de fundo suave para o cabeçalho
+    transition: background-color 0.15s ease-in-out;
+    
+    &:hover {
+        background-color: #e9ecef; // Levemente mais escuro ao passar o mouse
+    }
+}
+
+// Estilo do Ícone (seta)
+.toggle-icon {
+    transition: transform 0.35s ease-in-out; // Animação de rotação suave
+    transform: rotate(0deg); // Estado inicial: seta para baixo
+}
+
+// Estilo do Conteúdo que será escondido/exibido
+.collapse-content {
+    max-height: 0; // Oculta por padrão
+    overflow: hidden;
+    transition: max-height 0.35s ease-out; // Animação de expansão/recolhimento
+    
+    border-top: 1px solid #dee2e6; // Borda separadora entre o cabeçalho e o corpo
+}
+
+// Padding para o conteúdo dentro do corpo do acordeão
+.accordion-body-content {
+    padding: 1rem 1.25rem; 
+}
+
+
+//Quando o checkbox está MARCADO... (Expandir e Rotacionar)
+.collapse-toggle:checked {
+    
+    //Expande o conteúdo
+    ~ .collapse-content {
+        max-height: 500px; // Valor grande o suficiente para o conteúdo
+        // Ajuste se o conteúdo for muito grande
+    }
+    
+    //Gira o ícone para cima (o ícone está dentro do label)
+    ~ .collapse-header .toggle-icon {
+        transform: rotate(180deg); // Gira 180 graus (fica apontando para cima)
+    }
+}
+
+/* ------------------- BOTÕES ------------------- */
+.botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn-editar {
+  background: var(--primary-color);
+  color:#146c43;
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+.btn-editar:hover {
+  background: #146c43;
+  color: #fff;
+}
+
+.btn-excluir {
+  background: #dc3545;
+  color: #fff;
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+.btn-excluir:hover {
+  background: #b02a37;
+}
+
+.text-success {
+  color: var(--primary-color) !important;
+}
+

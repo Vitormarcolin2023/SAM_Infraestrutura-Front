@@ -1,0 +1,201 @@
+@use "../../../../../styles/variaveis.scss" as *;
+
+/*background da página*/
+.min-vh-100 {
+  background-color: #dedede;  // sua cor
+  width: 100%;
+}
+
+/* LAYOUT DO CARD*/
+.card {
+  width: 100%;
+  max-width: 900px;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 0;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  border: 1px solid $linha;
+  overflow: hidden;
+}
+
+/* Área interna do card */
+.card-body {
+  padding: 18px 22px;
+}
+
+
+/*  TÍTULOS */
+h4, h5 {
+  color: $titulos-verde;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+h5 i {
+  color: $titulos-verde;
+}
+
+/* SEÇÃO DE INFORMAÇÕES*/
+.info-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.info-content {
+  flex: 1;
+}
+
+/*  HEADER COM BOTÃO*/
+.header-com-botao {
+  margin-bottom: 1rem;
+   display: flex;
+  align-items: center;
+  gap: 8px; // espaço entre o nome e o ícone
+}
+
+/*BOTÕES PADRÃO DO SISTEMA*/
+/* Ícone de edição */
+.edit-icon {
+  cursor: pointer;
+  font-size: 0.9rem;
+  color:  rgb(28, 232, 151);
+  transition: color 0.3s ease, transform 0.2s ease;
+  margin-bottom: 1rem;
+
+  &:hover {
+    color: var(--primary-color); /* verde padrão do mentor */
+    transform: scale(1.12);
+  }
+}
+
+/* Botão de exclusão */
+.btn-danger {
+  background-color: #e74c3c;
+  border-color: #e74c3c;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: 0.25s ease;
+
+  &:hover {
+    background-color: #c0392b;
+  }
+}
+
+/* Botão arquivar */
+.btn-arquivar {
+  background-color: #f3f3f3 !important;
+  color: #555;
+  border-radius: 8px;
+  padding: 7px 14px;
+  margin-left: 21rem;
+}
+.btn-arquivar:hover {
+  background-color: #e0e0e0 !important;
+  color: #000;
+}
+
+/* BADGES*/
+.badge-primary {
+  background-color: $titulos-verde;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 4px 10px;
+}
+
+/* ITENS DA LISTA*/
+.list-group-item {
+  border: none;
+  border-bottom: 1px solid #e9e9e9;
+  padding: 12px 0;
+  background-color: transparent;
+  color: #333;
+}
+
+/* LOADING E MENSAGENS*/
+.spinner-border {
+  color: $titulos-verde !important;
+}
+
+.text-primary {
+  color: $titulos-verde !important;
+}
+
+p {
+  color: #555;
+  line-height: 1.5;
+}
+
+.text-muted {
+  color: #888 !important;
+}
+
+.loading-message {
+  text-align: center;
+  margin: 3rem 0;
+  font-size: 1.1rem;
+  color: $tabelas-mdb;
+}
+
+/* MODAL DE ERRO*/
+.modal-error {
+  padding-top: 20px;
+}
+
+.modal-error-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  .error-icon {
+    font-size: 3rem;
+    color: #dc3545;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    color: #dc3545;
+    margin-bottom: 0;
+  }
+}
+
+.error-text {
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: $tabelas-mdb;
+  margin-bottom: 2rem;
+  margin-top: 1rem;
+}
+
+.modal-error .modal-actions {
+  justify-content: center;
+}
+
+/* RESPONSIVIDADE*/
+@media (max-width: 768px) {
+  .card-body {
+    padding: 20px;
+  }
+
+  .info-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header-com-botao {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-primary,
+  .btn-danger,
+  .btn-arquivar {
+    width: 100%;
+    text-align: center;
+  }
+}

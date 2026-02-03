@@ -1,0 +1,206 @@
+@use '../../../../styles/variaveis' as *;
+
+.swal-sobreposto {
+  z-index: 9999 !important;
+}
+
+.geral {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  max-height: 900px;
+  min-height: 500px;
+  overflow-y: auto;
+  padding-bottom: 80px;
+}
+
+/*  CARD PRINCIPAL */
+.container {
+  max-width: 900px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 20px 28px 60px;
+  margin: 0 auto;
+  position: relative;
+
+  h2 {
+    color: $titulos-verde;
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: 700;
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
+  }
+}
+
+
+/*  BLOCO DE INFORMAÇÕES */
+.info-row {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid $linha;
+
+  .icon-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: $titulos-verde;
+    font-size: 15px;
+
+    i {
+      font-size: 18px;
+      color: #4c5854;
+    }
+  }
+
+  .linha-titulo {
+    width: 60px;
+    border-top: 2px solid $linha;
+    margin-bottom: 5px;
+  }
+
+  .info-content {
+    color: #4c5854;
+    font-size: 14px;
+    padding-left: 26px;
+  }
+}
+
+hr {
+  margin: 5px 0;
+  border-color: $fundo-elemento;
+}
+
+/*  DESCRIÇÃO */
+.descricao {
+  strong {
+    font-weight: 700;
+    color: $titulos-verde;
+    border-bottom: 1px solid $titulos-verde;
+    display: inline-block;
+    margin-bottom: 5px;
+
+    i {
+      color: #4c5854;
+      margin-right: 6px;
+    }
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4c5854;
+    margin-bottom: 25px;
+  }
+}
+
+/*PROFESSORES */
+.professores {
+  margin-top: 10px;
+
+  strong {
+    font-weight: 700;
+    color: $titulos-verde;
+    border-bottom: 1px solid $titulos-verde;
+    display: inline-block;
+    margin-bottom: 5px;
+
+    i {
+      color: #4c5854;
+      margin-right: 6px;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+
+    li {
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #4c5854;
+      padding-left: 20px;
+      position: relative;
+
+      &::before {
+        content: '\f501';
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 16px;
+        color: #4c5854;
+        line-height: 1;
+      }
+    }
+  }
+}
+
+/*BOTÕES FIXOS NO RODAPÉ DO CARD */
+.botoes-rodape {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  width: 100%;
+
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    min-width: 120px;
+    transition: 0.25s ease;
+
+    &.voltar {
+      background-color: $fundo-elemento;
+      color: #333;
+
+      &:hover {
+        background-color: darken($fundo-elemento, 5%);
+      }
+    }
+
+    &.editar {
+      background-color: $btn-acao;
+      color: $btn-color-verde;
+
+      &:hover {
+        background-color: $btn-hover;
+        color: #fff;
+      }
+    }
+
+    &.deletar {
+      background-color: #dc3545;
+      color: #fff;
+
+      &:hover {
+        background-color: darken(#dc3545, 10%);
+      }
+    }
+  }
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .container {
+    padding: 22px 20px 120px;
+  }
+
+  .botoes-rodape {
+    flex-direction: column;
+    gap: 12px;
+
+    .btn {
+      width: 100%;
+    }
+  }
+}

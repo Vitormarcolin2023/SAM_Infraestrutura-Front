@@ -1,0 +1,149 @@
+@use '../../../../styles/variaveis' as *;
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  color: #fff; /* Ícones e texto brancos */
+}
+
+.logo {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.5rem;
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+
+.sidebar {
+  width: 80px;
+  background-color: black;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transition: 0.3s ease;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+  overflow: hidden; 
+  overflow: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #000000 #000000;
+  z-index: 1050;  
+}
+
+/* Expande a barra ao passar o mouse */
+.sidebar:hover {
+  width: 218px;
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Tanto o menu-item quanto nav-link seguem o mesmo estilo */
+.menu-item,
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  color: #fff; /* Cor do texto e ícones */
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color var(--transition-speed) ease,
+    color var(--transition-speed) ease;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.nav-link:hover,
+.menu-item:hover {
+  color: $btn-acao;
+}
+
+/* Ícones sempre brancos */
+.icon i {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+  margin-right: 15px;
+  color: #fff; /* Cor dos ícones */
+}
+
+/* Texto começa oculto */
+.text {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-speed) ease;
+}
+
+/* Exibe texto ao expandir a barra */
+.sidebar:hover .text {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Seta de expansão */
+.arrow {
+  margin-left: auto;
+  transition: transform var(--transition-speed) ease;
+  color: #fff; /* Cor da seta */
+}
+
+/* Esconde seta quando a barra está contraída */
+.sidebar:not(:hover) .arrow {
+  display: none;
+}
+
+/* Checkbox escondido */
+.submenu-toggle {
+  display: none;
+}
+
+/* Submenu escondido por padrão */
+.submenu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height var(--transition-speed) ease-out;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Links do submenu */
+.submenu li a {
+  display: block;
+  padding: 10px 20px 10px 60px;
+  color: #fff; /* Cor do texto no submenu */
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.submenu li a:hover {
+  background-color: #333;
+}
+
+/* Expande o submenu quando marcado */
+.submenu-toggle:checked + label + .submenu {
+  max-height: 200px;
+  transition: max-height var(--transition-speed) ease-in;
+}
+
+/* Gira a seta quando aberto */
+.submenu-toggle:checked + label .arrow {
+  transform: rotate(180deg);
+}
+
+/*esconde filhos quando a barra não está expandida */
+.sidebar:not(:hover) .submenu {
+  display: none;
+}
+
+/*Só mostra os filhos quando expandido + aberto */
+.sidebar:hover .submenu-toggle:checked + label + .submenu {
+  display: block;
+  max-height: 200px;
+}
