@@ -56,40 +56,34 @@ export class VisualProjetoComponent implements OnInit {
   }
 
   carregarProjetos() {
-    this.projetoService.findAll().subscribe((projs) => (this.projetos = projs));
+    this.projetoService.findAll().subscribe((projs) => {
+      this.projetos = this.ordenarPorStatus(projs);
+    });
   }
 
   aplicarFiltros() {
     const nome = this.filtroNome.value?.trim() || '';
     const periodo = this.filtroPeriodo.value;
 
-    // Somente período
+    let consulta$;
+
     if (periodo && !nome) {
-      this.projetoService.buscarPorPeriodo(periodo)
-        .subscribe(projs => this.projetos = projs);
+      consulta$ = this.projetoService.buscarPorPeriodo(periodo);
+    } else if (nome && !periodo) {
+      consulta$ = this.projetoService.buscarPorNome(nome);
+    } else if (nome && periodo) {
+      // Lógica de filtro duplo
+      this.projetoService.buscarPorPeriodo(periodo).subscribe(projs => {
+        const filtrados = projs.filter(p => p.nomeDoProjeto.toLowerCase().includes(nome.toLowerCase()));
+        this.projetos = this.ordenarPorStatus(filtrados);
+      });
+      return;
+    } else {
+      this.carregarProjetos();
       return;
     }
 
-    // Somente nome
-    if (nome && !periodo) {
-      this.projetoService.buscarPorNome(nome)
-        .subscribe(projs => this.projetos = projs);
-      return;
-    }
-
-    // Nome + período
-    if (nome && periodo) {
-      this.projetoService.buscarPorPeriodo(periodo)
-        .subscribe(projs => {
-          this.projetos = projs.filter(p =>
-            p.nomeDoProjeto.toLowerCase().includes(nome.toLowerCase())
-          );
-        });
-      return;
-    }
-
-    // Sem filtro
-    this.carregarProjetos();
+    consulta$.subscribe(projs => this.projetos = this.ordenarPorStatus(projs));
   }
 
   abrirModalDetalhes(projeto: Projeto) {
@@ -108,4 +102,13 @@ export class VisualProjetoComponent implements OnInit {
   trackByProjetoId(index: number, projeto: Projeto): number | undefined {
     return projeto.id;
   }
+
+  // Método auxiliar para garantir a ordem dos grupos na tela
+  private ordenarPorStatus(lista: Projeto[]): Projeto[] {
+    const ordem: any = { 'EM_APROVACAO': 1, 'ATIVO': 2, 'NAO_ACEITO': 3 };
+    return lista.sort((a, b) => 
+      (ordem[a.statusProjeto || ''] || 99) - (ordem[b.statusProjeto || ''] || 99)
+    );
+  }
+
 }

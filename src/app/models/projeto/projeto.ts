@@ -17,6 +17,7 @@ export class Projeto {
   professores?: Professor[];
   reunioes?: Reuniao[];
   avaliadoPorMentor?: boolean;
+  justificativaRecusa?: string;
 
   constructor(
     nomeDoProjeto: string = '',
@@ -32,6 +33,7 @@ export class Projeto {
     professores?: Professor[],
     reunioes?: Reuniao[],
     avaliadoPorMentor?: boolean,
+    justificativaRecusa?: string,
   ) {
     this.id = id;
     this.nomeDoProjeto = nomeDoProjeto;
@@ -46,5 +48,6 @@ export class Projeto {
     this.professores = professores;
     this.reunioes = reunioes;
     this.avaliadoPorMentor = avaliadoPorMentor;
+    this.justificativaRecusa = justificativaRecusa;
   }
 }

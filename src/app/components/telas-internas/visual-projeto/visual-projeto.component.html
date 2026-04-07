@@ -1,100 +1,80 @@
 <app-sidebar></app-sidebar>
 
 <main class="conteudo-central">
-
   <div class="content-card shadow-sm">
 
-    <!-- 🔍 Barra de filtros -->
     <section class="filters-bar mb-3">
-
-      <!-- Campo de Nome -->
       <div class="search-wrapper">
         <div class="input-group search-input-group">
-          <input 
-            id="busca-projeto"
-            type="text" 
-            class="form-control search-input" 
-            placeholder="Buscar por nome" 
-            [formControl]="filtroNome"
-          >
-          <span class="input-group-text search-icon" id="icone-buscar">
-            <i class="fas fa-search"></i>
-          </span>
+          <input id="busca-projeto" type="text" class="form-control search-input" 
+                 placeholder="Buscar por nome" [formControl]="filtroNome">
+          <span class="input-group-text search-icon"><i class="fas fa-search"></i></span>
         </div>
       </div>
 
-      <!-- Campo de Período -->
       <div class="period-wrapper">
-        <select id="filtro-periodo"
-                class="form-select filter-select"
-                [formControl]="filtroPeriodo">
-
+        <select id="filtro-periodo" class="form-select filter-select" [formControl]="filtroPeriodo">
           <option value="">Todos os períodos</option>
-
-          <option *ngFor="let p of periodosDisponiveis" [value]="p.value">
-            {{ p.label }}
-          </option>
-
+          <option *ngFor="let p of periodosDisponiveis" [value]="p.value">{{ p.label }}</option>
         </select>
       </div>
 
-      <!-- Botão adicionar -->
       <div class="add-btn-wrapper">
         <a [routerLink]="'/criar-projeto'" class="btn btn-success add-btn">
           <i class="fas fa-plus me-2"></i> Novo Projeto
         </a>
       </div>
-
     </section>
 
-    <!-- Lista de Projetos -->
     <section class="row mt-4 px-2">
-
       <ng-container *ngIf="projetos.length > 0; else vazioTemplate">
-
-        <div class="col-12 col-sm-6 col-md-4 mb-4 d-flex"
-             *ngFor="let projeto of projetos; trackBy: trackByProjetoId">
-
-          <div class="card h-100 shadow-sm card-pequeno w-100 card-hover"
-               (click)="abrirModalDetalhes(projeto)">
-
-            <img 
-              src="https://mdbcdn.b-cdn.net/img/new/standard/nature/182.webp" 
-              class="card-img-top" 
-              alt="Imagem do Projeto">
-
-            <div class="card-body">
-              <h5 class="card-title mb-2">
-                {{ projeto.nomeDoProjeto }}
-              </h5>
-
-              <p class="card-text text-muted">
-                {{ projeto.descricao || 'Sem descrição.' }}
-              </p>
-
-              <p class="card-text mt-2">
-                <strong>Período:</strong> {{ projeto.periodo }}
-              </p>
-            </div>
-
+        
+        <ng-container *ngFor="let projeto of projetos; let i = index; trackBy: trackByProjetoId">
+          
+          <div class="col-12 mb-3" *ngIf="i === 0 || projetos[i-1].statusProjeto !== projeto.statusProjeto">
+            <h4 class="status-titulo-grid">
+              <ng-container [ngSwitch]="projeto.statusProjeto">
+                <span *ngSwitchCase="'EM_APROVACAO'"><i class="fas fa-clock me-2 text-warning"></i> Pendentes de Aprovação</span>
+                <span *ngSwitchCase="'ATIVO'"><i class="fas fa-check-circle me-2 text-success"></i> Projetos em Andamento</span>
+                <span *ngSwitchCase="'NAO_ACEITO'"><i class="fas fa-times-circle me-2 text-danger"></i> Mentorias Recusadas</span>
+                <span *ngSwitchDefault>Outros</span>
+              </ng-container>
+            </h4>
+            <div class="linha-status"></div>
           </div>
 
-        </div>
+          <div class="col-12 col-sm-6 col-md-4 mb-4 d-flex">
+            <div class="card h-100 shadow-sm card-pequeno w-100 card-hover" (click)="abrirModalDetalhes(projeto)">
+              
+              <div class="status-floating-badge" [ngClass]="{
+                'bg-warning': projeto.statusProjeto === 'EM_APROVACAO',
+                'bg-success': projeto.statusProjeto === 'ATIVO',
+                'bg-danger': projeto.statusProjeto === 'NAO_ACEITO'
+              }">
+                {{ projeto.statusProjeto }}
+              </div>
 
+              <img src="https://mdbcdn.b-cdn.net/img/new/standard/nature/182.webp" class="card-img-top" alt="Projeto">
+
+              <div class="card-body">
+                <h5 class="card-title mb-2">{{ projeto.nomeDoProjeto }}</h5>
+                <p class="card-text text-muted text-truncate-2">{{ projeto.descricao || 'Sem descrição.' }}</p>
+                <p class="card-text mt-2"><strong>Período:</strong> {{ projeto.periodo }}</p>
+                <p class="card-text mt-2" *ngIf="projeto.statusProjeto === 'NAO_ACEITO'"><strong>Justificativa da recusa:</strong> {{ projeto.justificativaRecusa || 'Recusado'}}</p>
+              </div>
+            </div>
+          </div>
+
+        </ng-container>
       </ng-container>
 
-      
-      <!--Quando não há projetos -->
       <ng-template #vazioTemplate>
         <div class="col-12 text-center mt-5 empty-state">
-          <img src="assets/empty.svg" alt="Nada encontrado" class="empty-img mb-3">
-          <p class="text-muted">Nenhum projeto encontrado.</p>
-
+          <img src="assets/empty.svg" alt="Nada" class="empty-img mb-3">
+          <p class="text-muted">Nenhum projeto encontrado para os filtros aplicados.</p>
         </div>
       </ng-template>
-
     </section>
 
   </div>
-
 </main>
