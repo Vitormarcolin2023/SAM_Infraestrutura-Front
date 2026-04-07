@@ -1,43 +1,79 @@
-
 <app-sidebar></app-sidebar>
 <div class="container-fluid background p-4">
-  <!-- Card do Mentor -->
   <div class="row justify-content-center">
     <div class="col-lg-10">
       <div class="card p-4 shadow-sm border-0 projetos-card">
-        <h3 class="titulo">Projetos</h3>
+        <h3 class="titulo">Meus Projetos de Mentoria</h3>
         <div class="linha"></div>
 
         @if (projetos == null || projetos.length === 0) {
-        <div class="msg-projeto">Você não possui projetos por enquanto...</div>
-        } @if(projetos.length > 0){
-        <table class="table table-hover">
-          <thead>
-            <tr>
-              <th scope="col">Nome</th>
-              <th scope="col">Área de atuação</th>
-              <th scope="col">Inicio</th>
-              <th scope="col">Final</th>
-              <th scope="col"></th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (projeto of projetos; track $index) {
-            <tr>
-              <td>{{projeto.nomeDoProjeto}}</td>
-              <td>{{projeto.areaDeAtuacao.nome}}</td>
-              <td>{{projeto.dataInicioProjeto | date:'dd/MM/yyyy'}}</td>
-              <td>{{projeto.dataFinalProjeto | date:'dd/MM/yyyy'}}</td>
-              <td>
-                <button class="btn" (click)="visualizarProjeto(projeto)">Ver mais</button>
-              </td>
-            </tr>
-            }
-          </tbody>
-        </table>
+          <div class="msg-projeto">Você não possui projetos vinculados por enquanto...</div>
+        } 
+        
+        @if(projetos.length > 0){
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">Nome do Projeto</th>
+                <th scope="col">Área de Atuação</th>
+                <th scope="col">Início</th>
+                <th scope="col">Final</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (projeto of projetos; track $index) {
+                
+                @if ($index === 0 || projetos[$index - 1].statusProjeto !== projeto.statusProjeto) {
+                  <tr class="status-header">
+                    <td colspan="6">
+                      <h4 class="mt-4">
+                        @if (projeto.statusProjeto === 'EM_APROVACAO') { Novas Solicitações }
+                        @else if (projeto.statusProjeto === 'ATIVO') { Mentorias Ativas }
+                        @else if (projeto.statusProjeto === 'NAO_ACEITO') { Mentorias Recusadas }
+                        @else if (projeto.statusProjeto === 'AGUARDANDO_AVALIACAO') { Aguardando Avaliação }
+                        @else { Outros }
+                      </h4>
+                      <div class="linha"></div>
+                    </td>
+                  </tr>
+                }
+
+                <tr>
+                  <td class="fw-bold">{{projeto.nomeDoProjeto}}</td>
+                  <td>{{projeto.areaDeAtuacao.nome}}</td>
+                  <td>{{projeto.dataInicioProjeto | date:'dd/MM/yyyy'}}</td>
+                  <td>{{projeto.dataFinalProjeto | date:'dd/MM/yyyy'}}</td>
+                  <td>
+                    <span class="status-badge {{
+                      projeto.statusProjeto === 'EM_APROVACAO' ? 'status-pendente' : 
+                      projeto.statusProjeto === 'ATIVO' ? 'status-ativo' : 
+                      projeto.statusProjeto === 'NAO_ACEITO' ? 'status-inativo' : 'status-pendente'
+                    }}">
+                      {{projeto.statusProjeto}}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <button class="btn btn-sm btn-outline-primary" (click)="visualizarProjeto(projeto)">
+                      Ver mais
+                    </button>
+                    
+                    @if (projeto.statusProjeto === 'EM_APROVACAO') {
+                      <button class="btn btn-success btn-sm ms-2" (click)="aceitarProjeto(projeto.id!)">
+                        Aceitar
+                      </button>
+                      <button class="btn btn-danger btn-sm ms-1" (click)="recusarProjeto(projeto.id!)">
+                        Recusar
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
         }
       </div>
     </div>
   </div>
 </div>
-
