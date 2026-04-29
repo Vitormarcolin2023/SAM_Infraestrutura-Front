@@ -16,10 +16,10 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withInterceptors([meuhttpInterceptor])
     ),
-    provideAppInitializer(() => {
+    /*provideAppInitializer(() => {
       const kcService = inject(KeycloakService)
       return kcService.init();
-    })
+    })*/
   ]
   
 };

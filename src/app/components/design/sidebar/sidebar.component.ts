@@ -12,12 +12,10 @@ import { Router, RouterLink } from '@angular/router';
 export class SidebarComponent {
   tokenService = inject(TokenDecode);
   router = inject(Router);
-  userId: number | null = null;
   userEmail: string | null = null;
 
   ngOnInit(): void {
     this.userRole = this.tokenService.getRole();
-    this.userId = this.tokenService.getId();
     this.userEmail = this.tokenService.getEmail();
   }
 

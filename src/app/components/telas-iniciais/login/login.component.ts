@@ -23,7 +23,7 @@ import { MentorPerfilComponent } from '../../telas-internas/mentor/mentor-perfil
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent {
-  login: LoginDto = { email: '', senha: '', role: '' };
+  login: LoginDto = { email: '', senha: ''};
   isLoading = false;
   isAvaliacaoPendente = false;
 
@@ -45,39 +45,25 @@ export class LoginComponent {
     this.isLoading = true;
 
     this.loginService.login(this.login).subscribe({
-      next: (response) => {
-        this.loginService.setToken(response.token);
-        const role = (response.role ?? '').toUpperCase();
-
-        if (role === 'ALUNO') {
-          this.alunoService.autenticarAluno(response.email).subscribe({
-            next: (res) => {
-              if (res.id) {
-                this.verificaAvaliacao(res.id);
-              }
-              this.isLoading = false;
-            },
-            error: (err) => {
-              Swal.fire({
-                icon: 'error',
-                title: 'Erro ao carregar dados do aluno',
-                text: err.error,
-              });
-              this.isLoading = false;
-            },
-          });
-        } else {
-          this.handleRoleNavigation(role, response.status);
-          this.isLoading = false;
-        }
-      },
-      error: (erro) => {
-        Swal.fire({ icon: 'error', title: 'Erro ao logar', text: erro.error });
-        this.isLoading = false;
-        this.login = { email: '', senha: '', role: '' };
-        this.loginService.deleteToken();
-      },
-    });
+    next: (response: any) => {
+      const token = response.access_token;
+      this.loginService.setToken(token);
+      this.router.navigate(['/dashboard']); 
+      
+      this.isLoading = false;
+    },
+    error: (erro) => {
+      Swal.fire({ 
+        icon: 'error', 
+        title: 'Falha na Autenticação', 
+        text: 'Usuário ou senha inválidos.' 
+      });
+      
+      this.isLoading = false;
+      this.login = { email: '', senha: '' };
+      this.loginService.deleteToken();
+    },
+  });
   }
 
   handleRoleNavigation(role: string, status: string | null): void {

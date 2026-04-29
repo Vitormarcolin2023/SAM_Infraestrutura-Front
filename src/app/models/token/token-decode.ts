@@ -6,28 +6,42 @@ import { TokenInterface } from './token-interface';
   providedIn: 'root',
 })
 export class TokenDecode {
+ private readonly CLIENT_ID = 'sam_app';
+
   getDecodedToken(): TokenInterface | null {
     const token = localStorage.getItem('token');
     if (!token) return null;
-    return jwtDecode<TokenInterface>(token);
+    try {
+      return jwtDecode<TokenInterface>(token);
+    } catch {
+      return null;
+    }
   }
+
 
   getRole(): string | null {
     const decoded = this.getDecodedToken();
+    const clientAccess = decoded?.resource_access?.[this.CLIENT_ID];
+    
+    return clientAccess && clientAccess.roles.length > 0 
+      ? clientAccess.roles[0] 
+      : null;
+  }
 
-    return decoded ? decoded.Role : null;
+  hasRole(roleName: string): boolean {
+    const decoded = this.getDecodedToken();
+    const roles = decoded?.resource_access?.[this.CLIENT_ID]?.roles || [];
+    return roles.includes(roleName);
   }
 
   getEmail(): string | null {
     const decoded = this.getDecodedToken();
-
     return decoded ? decoded.email : null;
   }
 
-  getId(): number | null {
+  getId(): string | null {
     const decoded = this.getDecodedToken();
-
-    return decoded ? decoded.id : null;
+    return decoded ? decoded.sub : null;
   }
 
   logout(): void {

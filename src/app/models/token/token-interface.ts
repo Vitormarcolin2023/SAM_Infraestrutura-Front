@@ -1,7 +1,11 @@
 export interface TokenInterface {
   sub: string;
-  Role: string;
-  exp: number;
-  id: number;
   email: string;
+  name: string;
+  exp: number;
+  resource_access?: {
+    [clientId: string]: {
+      roles: string[];
+    };
+  };
 }
