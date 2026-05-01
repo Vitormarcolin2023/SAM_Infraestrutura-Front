@@ -12,8 +12,8 @@ import { Aluno } from '../../../models/aluno/aluno';
 import { ProjetoService } from '../../../services/projeto/projeto.service';
 import { AvaliacaoService } from '../../../services/avaliacao/avaliacao.service';
 import { MentorPerfilComponent } from '../../telas-internas/mentor/mentor-perfil/mentor-perfil.component';
-
-
+import { TokenDecode } from '../../../models/token/token-decode';
+import { MentorService } from '../../../services/mentores/mentores.service';
 
 @Component({
   selector: 'app-login',
@@ -23,7 +23,7 @@ import { MentorPerfilComponent } from '../../telas-internas/mentor/mentor-perfil
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent {
-  login: LoginDto = { email: '', senha: ''};
+  login: LoginDto = { email: '', senha: '' };
   isLoading = false;
   isAvaliacaoPendente = false;
 
@@ -31,8 +31,11 @@ export class LoginComponent {
   router = inject(Router);
 
   alunoService = inject(AlunoService);
+  mentorService = inject(MentorService);
   projetoService = inject(ProjetoService);
   avaliacaoService = inject(AvaliacaoService);
+
+  tokenDecode = inject(TokenDecode);
 
   constructor() {
     this.loginService.deleteToken();
@@ -45,55 +48,82 @@ export class LoginComponent {
     this.isLoading = true;
 
     this.loginService.login(this.login).subscribe({
-    next: (response: any) => {
-      const token = response.access_token;
-      this.loginService.setToken(token);
-      this.router.navigate(['/dashboard']); 
-      
-      this.isLoading = false;
-    },
-    error: (erro) => {
-      Swal.fire({ 
-        icon: 'error', 
-        title: 'Falha na Autenticação', 
-        text: 'Usuário ou senha inválidos.' 
-      });
-      
-      this.isLoading = false;
-      this.login = { email: '', senha: '' };
-      this.loginService.deleteToken();
-    },
-  });
+      next: (response: any) => {
+        const token = response.accessToken;
+        this.loginService.setToken(token);
+
+        var role = this.tokenDecode.getRole();
+
+        if (role) {
+          this.handleRoleNavigation(role);
+        }
+
+        this.isLoading = false;
+      },
+      error: (erro) => {
+        Swal.fire({
+          icon: 'error',
+          title: 'Falha na Autenticação',
+          text: 'Usuário ou senha inválidos.',
+        });
+
+        this.isLoading = false;
+        this.login = { email: '', senha: '' };
+        this.loginService.deleteToken();
+      },
+    });
   }
 
-  handleRoleNavigation(role: string, status: string | null): void {
-    const safeStatus = (status ?? '').toUpperCase();
-    console.log('Valor da role:', role);
-    console.log('Valor do status:', safeStatus);
-
+  handleRoleNavigation(role: string): void {
     switch (role) {
+      case 'ALUNO':
+        this.alunoService.getMyProfile().subscribe({
+          next: (res) => {
+            if (res.id) {
+              this.verificaAvaliacao(res.id);
+            }
+            this.isLoading = false;
+          },
+          error: (e) => {
+            Swal.fire({
+              icon: 'error',
+              title: 'Erro ao carregar dados do aluno',
+              text: e.error,
+            });
+            this.isLoading = false;
+          },
+        });
+        break;
       case 'MENTOR':
-        if (safeStatus === 'ATIVO') {
-          this.router.navigate(['/mentor-perfil']);
-        } else if (safeStatus === 'PENDENTE') {
-          Swal.fire({
-            icon: 'info',
-            title: 'Perfil em Análise',
-            text: 'Sua solicitação para ser mentor está em análise.',
-          });
-        } else if (safeStatus === 'INATIVO') {
-          Swal.fire({
-            icon: 'warning',
-            title: 'Perfil Inativo',
-            text: 'Seu perfil de mentor está inativo.',
-          });
-        } else {
-          Swal.fire({
-            icon: 'warning',
-            title: 'Erro no Status',
-            text: 'O status do seu perfil é inválido.',
-          });
-        }
+        this.mentorService.getMyProfile().subscribe({
+          next: (res) => {
+            const safeStatus = res.statusMentor;
+            if (safeStatus === 'ATIVO') {
+              this.router.navigate(['/mentor-perfil']);
+            } else if (safeStatus === 'PENDENTE') {
+              Swal.fire({
+                icon: 'info',
+                title: 'Perfil em Análise',
+                text: 'Sua solicitação para ser mentor está em análise.',
+              });
+            } else if (safeStatus === 'INATIVO') {
+              Swal.fire({
+                icon: 'warning',
+                title: 'Perfil Inativo',
+                text: 'Seu perfil de mentor está inativo.',
+              });
+            } else {
+              Swal.fire({
+                icon: 'warning',
+                title: 'Erro no Status',
+                text: 'O status do seu perfil é inválido.',
+              });
+            }
+          },
+          error: (err) => {
+            console.log(err.error);
+          },
+        });
         break;
       case 'COORDENADOR':
       case 'PROFESSOR':
