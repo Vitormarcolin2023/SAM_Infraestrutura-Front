@@ -92,18 +92,18 @@ export class CriarProjetoComponent implements OnInit {
     });
   }
 
-  // --- GETTER PARA O HTML (Exibe os nomes dos professores) ---
-  get nomesProfessoresFormatados(): string {
-    if (
-      !this.professoresSelecionados ||
-      this.professoresSelecionados.length === 0
-    ) {
-      return 'Nenhum professor vinculado ao grupo.';
-    }
-    return this.professoresSelecionados.map((p) => p.nome).join(', ');
-  }
+  nomesProfessoresFormatados: string = 'Nenhum professor vinculado ao grupo.';
 
+  atualizarNomesProfessores(): void {
+    if (!this.professoresSelecionados || this.professoresSelecionados.length === 0) {
+      this.nomesProfessoresFormatados = 'Nenhum professor vinculado ao grupo.';
+      return;
+    }
+    
+    this.nomesProfessoresFormatados = this.professoresSelecionados.map((p) => p.nome).join(', ');
+}
   private monitorarDataInicio(): void {
+    console.log("entra")
     this.formProjeto
       .get('dataInicioProjeto')
       ?.valueChanges.subscribe((inicio) => {
@@ -128,6 +128,7 @@ export class CriarProjetoComponent implements OnInit {
   }
 
   initForm() {
+    console.log("aqui")
     this.formProjeto = this.fb.group(
       {
         nomeDoProjeto: ['', Validators.required],
@@ -138,7 +139,7 @@ export class CriarProjetoComponent implements OnInit {
         areaDeAtuacao: [null, Validators.required],
         mentor: [{ value: null, disabled: true }, Validators.required],
         grupo: [null, Validators.required],
-        professores: [[], Validators.required], // Inicializa vazio
+        professores: [[], Validators.required], 
       },
       {
         validators: [this.validarDatasProjeto()],
@@ -174,6 +175,7 @@ export class CriarProjetoComponent implements OnInit {
   }
 
   monitorarAreaDeAtuacao(): void {
+    console.log("a")
     this.formProjeto
       .get('areaDeAtuacao')
       ?.valueChanges.subscribe((areaSelecionada) => {
@@ -195,6 +197,7 @@ export class CriarProjetoComponent implements OnInit {
   }
 
   carregarGrupos(): void {
+    console.log("b")
     this.grupoService.getGrupos().subscribe({
       next: (res) => {
         this.grupos = res;
@@ -207,6 +210,7 @@ export class CriarProjetoComponent implements OnInit {
   }
 
   preencherGrupoDoAluno(): void {
+    console.log("preenchendo grupo")
     this.grupoService.findGrupoByAlunoLogado().subscribe({
       next: (grupoDoAluno) => {
         if (grupoDoAluno) {
@@ -235,6 +239,7 @@ export class CriarProjetoComponent implements OnInit {
               this.formProjeto.patchValue({
                 professores: this.professoresSelecionados,
               });
+              this.atualizarNomesProfessores();
             }
 
             // Verifica se já tem projeto
@@ -253,6 +258,7 @@ export class CriarProjetoComponent implements OnInit {
   }
 
   private tratarUsuarioSemGrupo() {
+    console.log("c")
     this.semGrupo = true;
     this.formProjeto.disable();
     setTimeout(() => {
@@ -266,7 +272,6 @@ export class CriarProjetoComponent implements OnInit {
 
     this.projetoService.findByGrupo(idGrupo).subscribe({
       next: (projeto) => {
-        // Se retornou um projeto válido (não nulo, com ID)
         if (projeto && projeto.id) {
           Swal.fire({
             icon: 'warning',
@@ -313,6 +318,7 @@ export class CriarProjetoComponent implements OnInit {
             // Carrega professores para exibição no modo edição
             if (projeto.professores) {
               this.professoresSelecionados = projeto.professores;
+              this.atualizarNomesProfessores();
             }
 
             this.formProjeto.patchValue({

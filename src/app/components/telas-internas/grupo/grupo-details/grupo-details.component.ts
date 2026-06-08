@@ -39,7 +39,7 @@ export class GrupoDetailsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.isLoading = true;
 
-    this.authSubscription = this.alunoService.alunoLogado$.subscribe(
+    this.authSubscription = this.alunoService.getMyProfile().subscribe(
       (aluno) => {
         if (aluno && aluno.id) {
           this.loggedInAlunoId = aluno.id;

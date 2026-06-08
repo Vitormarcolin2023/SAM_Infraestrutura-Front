@@ -16,7 +16,7 @@ export class KeycloakService {
       this.keycloak = new Keycloak({
         url: 'http://localhost:8081',
         realm: 'SAM',
-        clientId: 'sam_frontend'
+        clientId: 'sam_app'
       });
     }
     return this.keycloak
