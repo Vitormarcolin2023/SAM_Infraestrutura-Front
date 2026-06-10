@@ -1,9 +1,14 @@
 services:
-  web:
+  web-sam-1:
     build: .
     ports:
-      - "8088:80"
-    extra_hosts:
-      - "sam.api.local:192.168.1.20"
-    container_name: "SAM_front"
+      - "8087:80"
+    container_name: "sam-front-1"
     restart: always
+
+  web-sam-2:
+    build: .
+    ports: 
+      - "8088:80"
+    container_name: "sam-front-2"
+    restart: "always"
